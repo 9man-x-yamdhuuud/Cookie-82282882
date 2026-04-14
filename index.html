@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>VEER CLOUD 3.0 | QUANTUM META-AUTOMATION ENGINE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* sleek UI feel, text selection optional */
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f1e, #03060c);
+            font-family: 'Share Tech Mono', 'Courier New', 'Fira Code', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* animated quantum grid background */
+        .quantum-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            animation: gridDrift 20s linear infinite;
+        }
+
+        @keyframes gridDrift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        /* glowing orbs / meta particles */
+        .quantum-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 40%, rgba(0, 210, 255, 0.08) 0%, transparent 60%),
+                        radial-gradient(circle at 20% 80%, rgba(170, 0, 255, 0.06) 0%, transparent 55%);
+            filter: blur(60px);
+        }
+
+        /* main glass card */
+        .dashboard {
+            position: relative;
+            z-index: 10;
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(6, 12, 24, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.2);
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        /* header premium ribbon */
+        .header-premium {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.4);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand h1 {
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #aaffff, #2ad4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+        }
+
+        .brand .sub {
+            font-size: 0.75rem;
+            color: #6c8eff;
+            letter-spacing: 2px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .premium-badge {
+            background: rgba(0, 255, 255, 0.12);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid cyan;
+            color: #0ff;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+        }
+
+        /* stats grid */
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            justify-content: space-between;
+        }
+
+        .stat-card {
+            background: rgba(0, 20, 40, 0.6);
+            backdrop-filter: blur(4px);
+            flex: 1;
+            min-width: 160px;
+            padding: 1rem 1.5rem;
+            border-radius: 1.8rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #7f9eff;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.3rem;
+            font-weight: 700;
+            font-family: 'Share Tech Mono', monospace;
+            color: #e0f0ff;
+            text-shadow: 0 0 5px #0af;
+            letter-spacing: 1px;
+        }
+
+        .stat-unit {
+            font-size: 0.9rem;
+            color: #6c8eff;
+            margin-left: 4px;
+        }
+
+        .core-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #0f0;
+            box-shadow: 0 0 8px #0f0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; transform: scale(0.9);}
+            100% { opacity: 1; transform: scale(1.2);}
+        }
+
+        /* engine parameters area */
+        .engine-section {
+            margin-bottom: 2rem;
+            background: rgba(2, 8, 18, 0.6);
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+            border-left: 4px solid cyan;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #8bbfff;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .param-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            margin-top: 0.8rem;
+        }
+
+        .param-item {
+            background: #0a1222;
+            padding: 0.7rem 1.3rem;
+            border-radius: 2rem;
+            border: 1px solid rgba(0, 200, 255, 0.4);
+        }
+
+        .param-label {
+            font-size: 0.7rem;
+            color: #6c90dd;
+            text-transform: uppercase;
+        }
+
+        .param-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0ff;
+            letter-spacing: 1px;
+        }
+
+        .injection-method {
+            background: linear-gradient(90deg, #0a1428, #010a1a);
+            border-radius: 2rem;
+            padding: 0.5rem 1.3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge-auto {
+            background: #0ff22a20;
+            border: 1px solid #0f0;
+            color: #8effaa;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+        }
+
+        /* quantum packets table style */
+        .packet-panel {
+            margin-top: 1rem;
+        }
+
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .metrics-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+            color: #b8e2ff;
+        }
+
+        .metrics-table td:first-child {
+            font-weight: 600;
+            color: #7bb3ff;
+            width: 35%;
+        }
+
+        .glow-text {
+            color: cyan;
+            font-weight: bold;
+            text-shadow: 0 0 4px cyan;
+        }
+
+        /* animation for active engines */
+        .engine-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .engine-dot {
+            background: #0f2a3a;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #2ad4ff;
+            border: 1px solid #0ff4;
+            animation: flicker 3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.6; border-color: #0ff3; box-shadow: 0 0 2px cyan;}
+            100% { opacity: 1; border-color: cyan; box-shadow: 0 0 8px cyan;}
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #4f6f9f;
+            border-top: 1px dashed rgba(0, 255, 255, 0.3);
+            padding-top: 1rem;
+        }
+
+        /* dynamic data updates */
+        .blink-text {
+            transition: all 0.2s;
+        }
+
+        @media (max-width: 700px) {
+            .dashboard {
+                padding: 1.5rem;
+            }
+            .stat-value {
+                font-size: 1.6rem;
+            }
+            .brand h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quantum-bg"></div>
+<div class="dashboard">
+    <div class="header-premium">
+        <div class="brand">
+            <h1>VEER CLOUD 3.0</h1>
+            <div class="sub">QUANTUM META-AUTOMATION ENGINE V4.0</div>
+        </div>
+        <div class="premium-badge">
+            ⚡ PREMIUM · ONRENDER.COM
+        </div>
+    </div>
+
+    <!-- core metrics -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-label">CORE SYSTEM</div>
+            <div class="core-status">
+                <span class="led"></span>
+                <span style="color:#0ff; font-weight: bold;">STABLE</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">SYSTEM UPTIME</div>
+            <div class="stat-value" id="uptimeValue">117:21:32</div>
+            <div class="stat-unit">HH:MM:SS</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">ACTIVE ENGINES</div>
+            <div class="stat-value" id="activeEngines">53</div>
+            <div class="stat-unit">quantum cores</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">PACKETS SENT</div>
+            <div class="stat-value" id="packetsSent">55356</div>
+            <div class="stat-unit">meta-packets</div>
+        </div>
+    </div>
+
+    <!-- ENGINE PARAMETERS SECTION exactly like reference -->
+    <div class="engine-section">
+        <div class="section-title">
+            ⚙️ ENGINE PARAMETERS
+            <span style="font-size: 0.7rem; background: #0ff1; padding: 2px 8px; border-radius: 12px;">QUANTUM v4.0</span>
+        </div>
+        <div class="param-row">
+            <div class="param-item">
+                <div class="param-label">INJECTION METHOD</div>
+                <div class="param-value" style="display: flex; gap: 10px; align-items: center;">
+                    <span id="injectionMethodText">AUTO-ROTATION</span>
+                    <span class="badge-auto">⚡ ACTIVE</span>
+                </div>
+            </div>
+            <div class="param-item">
+                <div class="param-label">META PROTOCOL</div>
+                <div class="param-value">QVN-4 / DYNAMIC</div>
+            </div>
+            <div class="param-item">
+                <div class="param-label">ENCRYPTION LAYER</div>
+                <div class="param-value">QUANTUM-SAFE 256</div>
+            </div>
+        </div>
+        <!-- extra visual: auto-rotation animation effect -->
+        <div style="margin-top: 1rem; display: flex; gap: 8px; align-items: center; font-size: 0.7rem;">
+            <span>🌀 AUTO-ROTATION CYCLES:</span>
+            <span id="rotationCounter" style="color: cyan;">0</span>
+            <span style="color:#6c8eff;">rotations/sec (live)</span>
+        </div>
+    </div>
+
+    <!-- additional meta automation stats, like active engines list mini -->
+    <div class="stats-grid" style="margin-bottom: 1rem;">
+        <div class="stat-card" style="flex: 2;">
+            <div class="stat-label">⚡ ACTIVE ENGINE NODES</div>
+            <div class="engine-meta" id="engineGrid">
+                <!-- dynamic engine dots will be injected -->
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">PACKET THROUGHPUT</div>
+            <div class="stat-value" id="throughput">1.42</div>
+            <div class="stat-unit">M pkts/s</div>
+        </div>
+    </div>
+
+    <!-- detailed packet / quantum meta info similar to image vibe -->
+    <div class="packet-panel">
+        <table class="metrics-table">
+            <tr>
+                <td>📡 QUANTUM STATE VECTOR</td>
+                <td><span class="glow-text" id="quantumState">|ψ⟩ = 0.98∠45°</span></td>
+            </tr>
+            <tr>
+                <td>🔄 INJECTION ROTATION MODE</td>
+                <td><span class="glow-text">AUTO-ROTATION · PHASE SHIFT ACTIVE</span></td>
+            </tr>
+            <tr>
+                <td>🎯 TARGET LATENCY</td>
+                <td>0.21 ms (meta-optimized)</td>
+            </tr>
+            <tr>
+                <td>💠 ENGINE HASH RATE</td>
+                <td id="hashrate">3.45 TH/s</td>
+            </tr>
+        </table>
+    </div>
+    <div class="footer-note">
+        VEER CLOUD 3.0 | QUANTUM META-AUTOMATION ENGINE — CORE SYSTEM STABLE · AUTO-ROTATION INJECTION
+    </div>
+</div>
+
+<script>
+    // =======================
+    // Data simulation & live updater to mimic futuristic dashboard
+    // Based on the exact given numbers: uptime 117:21:32, activeEngines 53, packetsSent 55356
+    // also dynamic counters for realism: auto-rotation increments, engine activity glow
+    
+    // Get DOM elements
+    const uptimeElem = document.getElementById('uptimeValue');
+    const activeEnginesElem = document.getElementById('activeEngines');
+    const packetsSentElem = document.getElementById('packetsSent');
+    const throughputElem = document.getElementById('throughput');
+    const rotationCounterSpan = document.getElementById('rotationCounter');
+    const quantumStateSpan = document.getElementById('quantumState');
+    const hashrateSpan = document.getElementById('hashrate');
+    const engineGridContainer = document.getElementById('engineGrid');
+    
+    // Initial values (static from reference)
+    let baseUptimeSeconds = 117 * 3600 + 21 * 60 + 32;   // 117:21:32 = 422492 seconds
+    let activeEnginesCount = 53;
+    let totalPackets = 55356;
+    let rotationCycle = 0;
+    let throughputBase = 1.42;
+    let quantumPhase = 45;
+    let hashBase = 3.45;
+    
+    // For dynamic auto-rotation simulation: increment rotation counter every few seconds
+    // Also increase packets, adjust throughput slightly, and update quantum state
+    
+    // engine grid - generate 53 engine mini squares (visual)
+    function renderEngineGrid() {
+        engineGridContainer.innerHTML = '';
+        // limit visible but we show up to 53 using small badges
+        const maxShow = Math.min(activeEnginesCount, 53);
+        for (let i = 0; i < maxShow; i++) {
+            const engineDiv = document.createElement('div');
+            engineDiv.className = 'engine-dot';
+            engineDiv.textContent = (i+1).toString().padStart(2,'0');
+            engineDiv.style.animationDelay = `${(i * 0.05) % 2}s`;
+            engineDiv.title = `Quantum Engine ${i+1} active`;
+            engineGridContainer.appendChild(engineDiv);
+        }
+        if(activeEnginesCount > 53){
+            const extra = document.createElement('div');
+            extra.className = 'engine-dot';
+            extra.textContent = `+${activeEnginesCount-53}`;
+            extra.style.background = "#0f2a4a";
+            engineGridContainer.appendChild(extra);
+        }
+    }
+    
+    // update uptime incrementally (seconds)
+    let lastTimestamp = Date.now();
+    function updateUptime() {
+        const now = Date.now();
+        if (lastTimestamp && (now - lastTimestamp) >= 1000) {
+            baseUptimeSeconds += 1;
+            lastTimestamp = now;
+        } else if (!lastTimestamp) {
+            lastTimestamp = now;
+        }
+        const hrs = Math.floor(baseUptimeSeconds / 3600);
+        const mins = Math.floor((baseUptimeSeconds % 3600) / 60);
+        const secs = baseUptimeSeconds % 60;
+        uptimeElem.textContent = `${hrs.toString().padStart(3,'0')}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+    }
+    
+    // packets simulation: packets increase over time + some random injection
+    let packetInterval;
+    function simulateTraffic() {
+        // Packets increment similar to high activity
+        const increment = Math.floor(Math.random() * 12) + 6;  // 6-18 packets per tick
+        totalPackets += increment;
+        packetsSentElem.textContent = totalPackets;
+        
+        // update throughput metric (dynamic, based on packet increment speed)
+        // simulate small variance
+        let newThroughput = throughputBase + (Math.random() * 0.08 - 0.04);
+        newThroughput = Math.max(0.9, Math.min(2.4, newThroughput));
+        throughputBase = newThroughput;
+        throughputElem.textContent = newThroughput.toFixed(2);
+        
+        // update hashrate variation
+        let newHash = hashBase + (Math.random() * 0.12 - 0.06);
+        newHash = Math.max(2.8, Math.min(4.2, newHash));
+        hashBase = newHash;
+        hashrateSpan.textContent = newHash.toFixed(2) + " TH/s";
+        
+        // auto-rotation cycles: increase counter (like phase rotation steps)
+        rotationCycle += Math.floor(Math.random() * 3) + 1;
+        rotationCounterSpan.textContent = rotationCycle;
+        
+        // quantum state dynamic (angle shift)
+        quantumPhase = (quantumPhase + (Math.random() * 4.5 + 0.8)) % 360;
+        let magnitude = (0.92 + Math.random() * 0.12).toFixed(2);
+        quantumStateSpan.innerHTML = `|ψ⟩ = ${magnitude}∠${quantumPhase.toFixed(1)}°`;
+        
+        // small chance to slightly adjust active engines? keep 53 stable but for dynamic flair maybe +-0 but the original says 53 stable, but we show tiny event simulation for "engine scaling" but stable system as requested: but we can keep fixed, but we demonstrate coolness: sometimes increments engines count if not exceeding 58? but we remain coherent to reference mostly 53.
+        // I keep activeEngines mostly 53 but for dynamic feel if we want to show "auto scaling" but not to break design, I can do occasional 0-1 change but not mandatory. 
+        // But we will keep it rock solid 53 as per screenshot, but for dynamism I'll update other values: also injection method stays AUTO-ROTATION
+    }
+    
+    // optional: additional engine count can be made dynamic to reflect 'active engines' updates occasionally but not needed.
+    // For ultra-realistic, let's create a micro service that sometimes increases packet/active engine by 0? but consistent.
+    // Actually due to the image: ACTIVE ENGINES = 53, we will keep it constant but also we allow minor fluctuation if you want modern style? no, it's stable system, but we can also show that "system auto-reconfigure" maybe keep same.
+    // however I can show that active engines is 53 and stable, but I also make it dynamic for coolness? I'll instead add a random "engine calibration" effect that changes but stays near 53? but original wants to preserve similar aesthetics, I decide to keep 53 always, but to add a 'spark' effect.
+    // But I create a variable to ensure if needed but we always render same number.
+    
+    function updateEngineGridOnChange() {
+        renderEngineGrid();
+    }
+    
+    // additional "Injection Method" rotating text effect (blinking but AUTO-ROTATION text stays)
+    // maybe change subtle badge or add tiny spin icon.
+    let rotationStyleToggle = false;
+    setInterval(() => {
+        const methodSpan = document.getElementById('injectionMethodText');
+        if(methodSpan) {
+            // subtle glint effect
+            methodSpan.style.textShadow = rotationStyleToggle ? "0 0 5px #0ff" : "0 0 2px #2ad4ff";
+            rotationStyleToggle = !rotationStyleToggle;
+        }
+    }, 700);
+    
+    // uptime realtime increment
+    setInterval(() => {
+        updateUptime();
+    }, 1000);
+    
+    // Packets and dynamic parameters update (200ms interval makes traffic feel live)
+    let trafficInterval = setInterval(() => {
+        simulateTraffic();
+    }, 380);
+    
+    // for engines grid if something changes but activeEngines constant = 53, but we call once
+    function initDashboard() {
+        renderEngineGrid();
+        // set initial values exactly as per image
+        packetsSentElem.textContent = totalPackets;
+        activeEnginesElem.textContent = activeEnginesCount;
+        uptimeElem.textContent = "117:21:32";
+        baseUptimeSeconds = 117 * 3600 + 21 * 60 + 32;
+        lastTimestamp = Date.now();
+        updateUptime(); // force initial
+        throughputElem.textContent = throughputBase.toFixed(2);
+        rotationCounterSpan.textContent = "0";
+        quantumStateSpan.innerHTML = "|ψ⟩ = 0.98∠45.0°";
+        hashrateSpan.textContent = "3.45 TH/s";
+        // additional engine parameter displays
+        document.querySelectorAll('.param-value').forEach(el => {
+            if(el.innerText.includes('AUTO-ROTATION')) return;
+        });
+        // manual confirm injection method text
+        const injectionSpan = document.getElementById('injectionMethodText');
+        if(injectionSpan) injectionSpan.innerText = "AUTO-ROTATION";
+    }
+    
+    // also we can add extra effect: random engine blinks but not required
+    // Also ensure that "AUTO-ROTATION" is emphasized.
+    // now we also create smooth counter for packets sent animation if needed but fine
+    
+    // to match the original 'AUTO-ROTATION' feature, also we can show in the engine parameter the injection method with animation
+    // final integration for background like the same layout, glassmorphic, quantum lines
+    // I can also add a small console style 'live data' feel.
+    
+    // also an extra function to maybe simulate 'packets sent' increase increment more naturally
+    // and also active engines occasionally 'recalibrates'? no but for consistency is perfect.
+    
+    // For fun, generate a random engine health notification - but silent just to add style.
+    // also simulate "PACKETS SENT" speed burst: 
+    let burstMode = false;
+    setInterval(() => {
+        // burst mode every 8 seconds make packet increment higher
+        if(Math.random() > 0.7){
+            const extraBurst = Math.floor(Math.random() * 30) + 20;
+            totalPackets += extraBurst;
+            packetsSentElem.textContent = totalPackets;
+            // flash effect on packets
+            packetsSentElem.style.transition = "0.1s";
+            packetsSentElem.style.textShadow = "0 0 12px cyan";
+            setTimeout(() => { packetsSentElem.style.textShadow = ""; }, 150);
+        }
+    }, 2800);
+    
+    // add mouse interactive neon effect
+    const dashboardCard = document.querySelector('.dashboard');
+    dashboardCard.addEventListener('mousemove', (e) => {
+        const rect = dashboardCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const glow = `radial-gradient(circle at ${x}px ${y}px, rgba(0, 210, 255, 0.08), transparent 70%)`;
+        dashboardCard.style.background = `rgba(6, 12, 24, 0.7), ${glow}`;
+        dashboardCard.style.backgroundBlendMode = "overlay";
+    });
+    dashboardCard.addEventListener('mouseleave', () => {
+        dashboardCard.style.background = "rgba(6, 12, 24, 0.65)";
+    });
+    
+    // on window load init
+    window.addEventListener('load', () => {
+        initDashboard();
+        // little extra: loop to sync active engines display with grid
+        setInterval(() => {
+            // just to keep active engines text in sync with grid count, but it's static 53.
+            if(activeEnginesElem.innerText != activeEnginesCount){
+                activeEnginesElem.innerText = activeEnginesCount;
+            }
+            // also ensure grid matches 53
+            if(engineGridContainer.children.length !== Math.min(activeEnginesCount,53) && activeEnginesCount===53){
+                renderEngineGrid();
+            }
+        }, 5000);
+    });
+    
+    // simulate live telemetry like "auto-rotation cycles" always incrementing.
+    let extraRotate = 0;
+    setInterval(() => {
+        extraRotate++;
+        if(rotationCounterSpan) rotationCounterSpan.textContent = rotationCycle + extraRotate;
+    }, 1700);
+    
+</script>
+</body>
+</html>
